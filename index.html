@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi Trading View Personal</title>
+    <link rel="stylesheet" href="./styles.css?v=7" />
+  </head>
+  <body>
+    <main class="terminal">
+      <header class="topbar">
+        <section class="symbol-strip" aria-label="Mercado activo">
+          <div class="avatar">H</div>
+          <input id="symbol" value="HBARUSDT" autocomplete="off" spellcheck="false" aria-label="Simbolo" />
+          <select id="exchange" aria-label="Exchange">
+            <option value="binance">Binance</option>
+            <option value="bybit" selected>Bybit</option>
+          </select>
+          <select id="market" aria-label="Mercado">
+            <option value="spot">Spot</option>
+            <option value="futures" selected>Perpetuos</option>
+          </select>
+          <button id="connect" class="icon-button run" type="button" title="Conectar">●</button>
+          <button id="disconnect" class="icon-button" type="button" title="Desconectar">○</button>
+        </section>
+
+        <nav class="timeframes" id="timeframes" aria-label="Temporalidades"></nav>
+
+        <section class="top-actions" aria-label="Herramientas principales">
+          <div class="segmented">
+            <button id="modeCandles" class="active" type="button">Velas</button>
+            <button id="modeRenko" type="button">Renko</button>
+          </div>
+          <label class="renko-inline" title="Tamano de ladrillo Renko">
+            <span>Renko</span>
+            <input id="renkoSize" value="auto" autocomplete="off" spellcheck="false" />
+            <button id="renkoAuto" type="button">Auto</button>
+          </label>
+          <button class="toolbar-button" type="button">Indicadores</button>
+          <button class="toolbar-button" type="button">Alerta</button>
+          <button class="toolbar-button ghost" type="button">Reproduccion</button>
+        </section>
+
+        <div class="connection-pill" id="connectionPill">
+          <span class="dot"></span>
+          <span id="connectionText">Sin conectar</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="left-tools" aria-label="Herramientas de dibujo">
+          <button type="button" title="Cursor">＋</button>
+          <button type="button" title="Linea">╱</button>
+          <button type="button" title="Tendencia">⌁</button>
+          <button type="button" title="Nodos">◇</button>
+          <button type="button" title="Rango">┝</button>
+          <button type="button" title="Pincel">⌒</button>
+          <button type="button" title="Texto">T</button>
+          <button type="button" title="Favorito">♡</button>
+          <button type="button" title="Medir">⌖</button>
+          <button type="button" title="Bloquear">▣</button>
+          <button type="button" title="Ocultar">◉</button>
+          <button type="button" title="Eliminar">⌫</button>
+        </aside>
+
+        <section class="chart-shell">
+          <div class="chart-head">
+            <div>
+              <h1 id="chartSymbolTitle">HBARUSDT Perpetual Contract · 4h · Bybit</h1>
+              <div class="ohlc-line">
+                <span>O <strong id="statOpen">--</strong></span>
+                <span>H <strong id="statHigh">--</strong></span>
+                <span>L <strong id="statLow">--</strong></span>
+                <span>C <strong id="lastPrice">--</strong></span>
+                <span id="statChange">--</span>
+                <span>Vol. <strong id="lastVolume">--</strong></span>
+              </div>
+            </div>
+            <div class="currency-pill">USDT</div>
+          </div>
+
+          <div class="trade-badges">
+            <button class="sell-box" type="button">
+              <strong id="sellPrice">--</strong>
+              <span>VENDER</span>
+            </button>
+            <button class="buy-box" type="button">
+              <strong id="buyPrice">--</strong>
+              <span>COMPRAR</span>
+            </button>
+          </div>
+
+          <div id="chart"></div>
+
+          <footer class="range-bar">
+            <button type="button">1D</button>
+            <button type="button">5D</button>
+            <button type="button">1M</button>
+            <button type="button">3M</button>
+            <button type="button">6M</button>
+            <button type="button">YTD</button>
+            <button type="button">1A</button>
+            <button type="button">Todos</button>
+            <span id="clock">UTC</span>
+          </footer>
+        </section>
+
+        <aside class="right-rail">
+          <section class="watchlist">
+            <header>
+              <div>
+                <h2>Lista de seguimiento</h2>
+                <p id="assetCount">Cargando Binance y Bybit...</p>
+              </div>
+              <button id="toggleAssets" type="button" title="Buscar activos">＋</button>
+            </header>
+
+            <div class="asset-search" id="assetSearchPanel">
+              <input id="assetSearch" type="search" placeholder="Buscar BTC, HBAR, ETH..." autocomplete="off" />
+              <div class="asset-results" id="assetResults"></div>
+            </div>
+
+            <div class="watch-table">
+              <div class="watch-row head">
+                <span>Simbolo</span>
+                <span>Ultima</span>
+                <span>Cambio</span>
+                <i></i>
+              </div>
+              <div id="watchItems"></div>
+            </div>
+          </section>
+
+          <section class="asset-card">
+            <div class="asset-title">
+              <div class="avatar">H</div>
+              <div>
+                <h2 id="assetName">HBARUSDT.P</h2>
+                <p id="sourceInfo">--</p>
+              </div>
+            </div>
+
+            <div class="asset-price">
+              <strong id="detailPrice">--</strong>
+              <span>USDT</span>
+              <em id="detailChange">--</em>
+            </div>
+
+            <p class="market-open">● Mercado abierto</p>
+
+            <div class="key-stats">
+              <div>
+                <span>Volumen</span>
+                <strong id="detailVolume">--</strong>
+              </div>
+              <div>
+                <span>Latencia</span>
+                <strong id="latency">--</strong>
+              </div>
+              <div>
+                <span>Vista</span>
+                <strong id="detailMode">Velas</strong>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script>
+      const chartSources = [
+        "https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js",
+        "https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"
+      ];
+
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = src;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+
+      chartSources
+        .reduce((promise, src) => promise.catch(() => loadScript(src)), Promise.reject())
+        .then(() => loadScript("./app.js?v=7"))
+        .catch(() => {
+          document.body.innerHTML =
+            '<main class="terminal"><div class="fatal">No se pudo cargar la libreria de graficos. Revisa tu conexion a internet y recarga.</div></main>';
+        });
+    </script>
+  </body>
+</html>
